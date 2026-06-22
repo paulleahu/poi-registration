@@ -1,0 +1,12 @@
+{
+  "name": "poi-registration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Person of Interest — live registration / waitlist page",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

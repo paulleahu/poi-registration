@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Person of Interest — A Live Profile · Reserve Your Seat</title>
+<meta name="description" content="A live, one-night masterclass on becoming a Person of Interest — un-ignorable. Reactions make you rich, not followers. By João Nogueira.">
+
+<!-- Person of Interest — fonts (matched to brand: Bodoni Moda + Newsreader/EB Garamond) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   PERSON OF INTEREST — design tokens (from colors_and_type.css)
+   ============================================================ */
+:root{
+  --poi-paper:#F5F0E8; --poi-paper-2:#EDE6DA; --poi-paper-3:#E4DBCB;
+  --poi-ink:#1A1612; --poi-ink-soft:#4A433B; --poi-ink-mute:#8A8073;
+  --poi-noir:#0A0A08; --poi-noir-2:#15140F;
+  --poi-oxblood:#87152E; --poi-oxblood-2:#6B1023; --poi-gild:#A8895C;
+  --poi-rule:#1A1612; --poi-rule-soft:rgba(26,22,18,0.18); --poi-rule-noir:rgba(245,240,232,0.22);
+
+  --serif-display:'Bodoni Moda','Didot',Georgia,serif;
+  --serif-text:'Newsreader','EB Garamond',Georgia,serif;
+  --serif-quote:'EB Garamond',Georgia,serif;
+
+  --fs-mega:clamp(48px,8vw,112px);
+  --track-label:0.32em;
+  --ease-editorial:cubic-bezier(0.22,0.61,0.36,1);
+
+  --wrap:1180px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{
+  background:var(--poi-paper); color:var(--poi-ink);
+  font-family:var(--serif-text); -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ---------- shared editorial atoms ---------- */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+.label{font-family:var(--serif-display);font-weight:500;text-transform:uppercase;letter-spacing:var(--track-label);font-size:11px;color:var(--poi-ink)}
+.label--mute{color:var(--poi-ink-mute)}
+.label--ox{color:var(--poi-oxblood)}
+.meta{font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--poi-ink-mute)}
+.dot{color:var(--poi-oxblood);margin:0 .5em}
+.rule{border:0;border-top:1.5px solid var(--poi-rule);margin:0}
+.rule--soft{border:0;border-top:1px solid var(--poi-rule-soft);margin:0}
+
+.title{font-family:var(--serif-display);font-weight:500;line-height:1.04;letter-spacing:.005em}
+.title em,.mega em,.h2 em{font-style:italic;font-weight:400}
+.mega{font-family:var(--serif-display);font-weight:500;font-size:var(--fs-mega);line-height:.96;letter-spacing:.01em;margin:0}
+.h2{font-family:var(--serif-display);font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1.08;margin:0}
+.h3{font-family:var(--serif-display);font-weight:500;font-size:26px;line-height:1.12;margin:0}
+.lead{font-family:var(--serif-text);font-size:clamp(19px,2.1vw,23px);line-height:1.55;color:var(--poi-ink-soft)}
+.body{font-family:var(--serif-text);font-size:19px;line-height:1.66;color:var(--poi-ink-soft)}
+
+/* ---------- monogram ---------- */
+.monogram{border-radius:50%;border:1.5px solid var(--poi-ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.monogram span{font-family:var(--serif-display);font-weight:500;letter-spacing:.08em}
+.monogram--paper{border-color:rgba(245,240,232,.55)}
+.monogram--paper span{color:var(--poi-paper)}
+
+/* ============================================================
+   MASTHEAD (sticky)
+   ============================================================ */
+.masthead{
+  position:sticky;top:0;z-index:30;
+  background:rgba(245,240,232,.86);backdrop-filter:blur(10px);
+  border-top:1.5px solid var(--poi-ink);border-bottom:1.5px solid var(--poi-ink);
+}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:15px;padding-bottom:15px}
+.masthead__title{font-family:var(--serif-display);font-weight:500;font-size:22px;letter-spacing:.02em}
+.masthead nav{display:flex;gap:30px}
+.masthead nav a{font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.22em;font-size:11px;border-bottom:1.5px solid transparent;padding-bottom:3px;transition:border-color .2s var(--ease-editorial)}
+.masthead nav a:hover{border-bottom-color:var(--poi-oxblood)}
+.masthead__vol{min-width:120px}
+.masthead__nav-wrap{min-width:120px;display:flex;justify-content:flex-end}
+
+/* ============================================================
+   HERO COVER
+   ============================================================ */
+.hero{padding:64px 0 56px}
+.hero__frame{border-top:1.5px solid var(--poi-ink);border-bottom:1.5px solid var(--poi-ink);padding:22px 0}
+.hero__corners{display:flex;justify-content:space-between;align-items:center}
+.hero__center{text-align:center;padding:44px 0 38px}
+.hero__kicker{display:inline-block;margin-bottom:30px}
+.hero__deck{font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.36em;font-size:14px;margin:28px auto 0;color:var(--poi-ink-soft);max-width:30ch;line-height:1.9}
+.hero__sub{font-family:var(--serif-text);font-size:clamp(19px,2.1vw,22px);line-height:1.55;color:var(--poi-ink-soft);max-width:40ch;margin:26px auto 0}
+.hero__cta{margin-top:38px}
+
+/* ---------- buttons (editorial) ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.7em;cursor:pointer;
+  font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.22em;font-size:11px;
+  padding:15px 30px;border-radius:2px;transition:all .2s var(--ease-editorial);
+  border:1.5px solid var(--poi-ink);background:transparent;color:var(--poi-ink);
+}
+.btn:hover{background:var(--poi-ink);color:var(--poi-paper)}
+.btn:active{transform:translateY(1px)}
+.btn--solid{background:var(--poi-ink);color:var(--poi-paper)}
+.btn--solid:hover{background:var(--poi-oxblood);border-color:var(--poi-oxblood)}
+.btn--paper{background:var(--poi-paper);color:var(--poi-noir);border-color:var(--poi-paper)}
+.btn--paper:hover{background:var(--poi-oxblood);border-color:var(--poi-oxblood);color:var(--poi-paper)}
+
+/* ============================================================
+   THE INVITATION (lead)
+   ============================================================ */
+.section{padding:72px 0}
+.invitation{max-width:720px;margin:0 auto;text-align:center}
+.invitation .lead{margin:24px auto 0;max-width:54ch}
+.kicker-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px}
+.kicker-row__no{font-family:var(--serif-display);font-size:14px;letter-spacing:.1em;color:var(--poi-oxblood)}
+
+/* ============================================================
+   DISPATCHES (the 3 Ah-Ha cards)
+   ============================================================ */
+.rail-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--poi-rule-soft);padding-bottom:14px;margin-bottom:34px}
+.rail-head__no{font-family:var(--serif-display);font-size:14px;letter-spacing:.1em;color:var(--poi-oxblood)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--poi-paper);border-radius:4px;overflow:hidden;cursor:default;
+  box-shadow:0 1px 2px rgba(26,22,18,.04),0 12px 28px rgba(26,22,18,.07);
+  transition:transform .26s var(--ease-editorial),box-shadow .26s var(--ease-editorial)}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 6px rgba(26,22,18,.06),0 24px 60px rgba(26,22,18,.12)}
+.card:hover .card__kicker{color:var(--poi-oxblood)}
+.card__plate{height:168px;display:flex;align-items:flex-end;padding:16px;background:linear-gradient(150deg,#2a2620,#0c0b09)}
+.card__no{font-family:var(--serif-display);font-size:64px;line-height:.7;color:rgba(245,240,232,.14)}
+.card__bd{padding:22px 24px 26px}
+.card__kicker{font-family:var(--serif-display);font-weight:500;text-transform:uppercase;letter-spacing:.3em;font-size:10px;color:var(--poi-ink-mute);transition:color .2s}
+.card__title{font-family:var(--serif-display);font-weight:500;font-size:24px;line-height:1.1;margin:10px 0}
+.card__dek{font-family:var(--serif-text);font-size:15px;line-height:1.55;color:var(--poi-ink-soft);margin:0}
+
+/* ============================================================
+   PULL QUOTE (the Key Defining Insight)
+   ============================================================ */
+.creed{padding:24px 0 8px}
+.creed__inner{max-width:880px;margin:0 auto;text-align:center}
+.creed blockquote{margin:0;padding:0}
+.creed p{font-family:var(--serif-quote);font-style:italic;font-size:clamp(28px,4vw,46px);line-height:1.28;color:var(--poi-ink);margin:0}
+.creed cite{display:block;font-style:normal;margin-top:26px;font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.3em;font-size:11px;color:var(--poi-ink-mute)}
+
+/* ============================================================
+   THE EDITOR (host)
+   ============================================================ */
+.editor{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;max-width:980px;margin:0 auto}
+.editor__portrait{aspect-ratio:3/4;border-radius:4px;background:radial-gradient(circle at 50% 120%,#3a352c 0%,#15140f 55%,#0A0A08 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;border:1.5px solid var(--poi-ink)}
+.editor__portrait span{font-family:var(--serif-display);font-size:96px;color:rgba(245,240,232,.1);line-height:.8}
+.editor__name{font-family:var(--serif-display);font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.06;margin:18px 0 0}
+.editor__body{margin-top:20px;max-width:52ch}
+.editor__body p{margin:0 0 18px}
+
+/* ============================================================
+   STATS BAND (noir)
+   ============================================================ */
+.stats{background:var(--poi-noir);color:var(--poi-paper)}
+.stats .wrap{padding-top:64px;padding-bottom:64px}
+.stats__grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{text-align:center;padding:8px 24px}
+.stat + .stat{border-left:1px solid var(--poi-rule-noir)}
+.stat__fig{font-family:var(--serif-display);font-weight:500;font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:.01em}
+.stat__cap{font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.26em;font-size:11px;color:rgba(245,240,232,.62);margin-top:16px}
+
+/* ============================================================
+   RESERVE CAPSULE (noir) — the registration form
+   ============================================================ */
+.reserve{background:var(--poi-noir);color:var(--poi-paper);padding:84px 40px 92px;border-top:1.5px solid var(--poi-rule-noir)}
+.reserve__inner{max-width:720px;margin:0 auto;text-align:center}
+.reserve__mono{display:flex;justify-content:center;margin-bottom:28px}
+.reserve h2{font-family:var(--serif-display);font-weight:500;font-size:clamp(34px,5vw,48px);line-height:1.05;margin:0 0 16px}
+.reserve h2 em{font-style:italic;font-weight:400}
+.reserve__deck{font-family:var(--serif-text);font-size:18px;line-height:1.55;color:rgba(245,240,232,.7);margin:0 auto 18px;max-width:48ch}
+.when{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 28px;margin:22px 0 30px}
+.when__item{display:flex;align-items:center;gap:10px;font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--poi-paper)}
+.when__item b{color:var(--poi-paper);font-weight:500}
+.tick{width:5px;height:5px;border-radius:50%;background:var(--poi-oxblood);flex:none}
+
+.rform{display:flex;gap:10px;max-width:480px;margin:0 auto}
+.rform input{flex:1;font-family:var(--serif-text);font-size:16px;padding:14px 16px;background:transparent;color:var(--poi-paper);border-radius:2px;border:1.5px solid rgba(245,240,232,.3);outline:none;transition:border-color .2s}
+.rform input::placeholder{color:rgba(245,240,232,.45)}
+.rform input:focus{border-color:var(--poi-oxblood)}
+.rform .btn{flex:none}
+.reserve__fine{font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.22em;font-size:10px;color:rgba(245,240,232,.5);margin-top:22px}
+.reserve__done{font-family:var(--serif-display);letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--poi-paper)}
+
+/* countdown */
+.count{display:inline-flex;gap:18px;margin:0 0 30px;justify-content:center}
+.count__cell{text-align:center;min-width:58px}
+.count__n{font-family:var(--serif-display);font-weight:500;font-size:38px;line-height:1;letter-spacing:.02em}
+.count__l{font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.2em;font-size:9px;color:rgba(245,240,232,.55);margin-top:8px}
+
+/* ============================================================
+   COLOPHON
+   ============================================================ */
+.colophon{padding:56px 0 72px}
+.colophon__top{border-top:1.5px solid var(--poi-ink);padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.colophon__brand{display:flex;align-items:center;gap:16px;font-family:var(--serif-display);font-size:18px}
+.colophon__note{font-family:var(--serif-display);text-transform:uppercase;letter-spacing:.22em;font-size:10px;color:var(--poi-ink-mute);margin-top:22px}
+
+/* ============================================================
+   REVEAL MOTION
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .52s var(--ease-editorial),transform .52s var(--ease-editorial)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:880px){
+  .wrap{padding:0 24px}
+  .masthead nav{display:none}
+  .masthead__vol{min-width:auto}
+  .cards{grid-template-columns:1fr;gap:22px}
+  .editor{grid-template-columns:1fr;gap:28px;text-align:center}
+  .editor__portrait{max-width:280px;margin:0 auto}
+  .editor__body{margin-left:auto;margin-right:auto}
+  .stats__grid{grid-template-columns:1fr}
+  .stat + .stat{border-left:0;border-top:1px solid var(--poi-rule-noir)}
+  .rform{flex-direction:column}
+  .rform .btn{justify-content:center;padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <div class="wrap">
+    <span class="label label--mute masthead__vol">VOL. 001</span>
+    <span class="masthead__title">Person <em style="font-style:italic;font-weight:400">of</em> Interest</span>
+    <div class="masthead__nav-wrap">
+      <nav>
+        <a href="#invitation">The Invitation</a>
+        <a href="#dispatches">The Dispatches</a>
+        <a href="#editor">The Editor</a>
+        <a href="#reserve">Reserve</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO COVER ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__frame reveal">
+      <div class="hero__corners">
+        <span class="label label--mute">A Live Profile</span>
+        <span class="label label--mute">By João Nogueira</span>
+      </div>
+
+      <div class="hero__center">
+        <span class="label label--ox hero__kicker">One Night Only <span class="dot">·</span> Live &amp; Unrecorded Close</span>
+        <h1 class="mega">BECOME THE<br>PERSON <em>of</em> INTEREST</h1>
+        <p class="hero__deck">A masterclass on becoming un-ignorable</p>
+        <p class="hero__sub">How a broke kid from Brazil took a brand-new account from <b>0 to 90,000</b> in four months — on a phone, in under an hour a day — and the system that makes the algorithm push you whether you have followers or not.</p>
+        <div class="hero__cta">
+          <a href="#reserve" class="btn btn--solid">Reserve Your Seat</a>
+        </div>
+      </div>
+
+      <div class="hero__corners">
+        <span class="label label--mute">EST. MMXXVI</span>
+        <span class="label label--mute">Feature <span class="dot">·</span> You</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE INVITATION ============ -->
+<section class="section" id="invitation">
+  <div class="wrap">
+    <div class="invitation reveal">
+      <div class="kicker-row">
+        <span class="kicker-row__no">001</span>
+        <span class="label label--mute">The Invitation</span>
+      </div>
+      <h2 class="h2">For the person who works hard, posts often,<br>and is still <em>invisible</em>.</h2>
+      <p class="lead">You have been told it's the algorithm. Your follower count. Your face. Your camera. Your posting time. Your hashtags. Every one of those is a lie — and that misdiagnosis is the exact reason nothing you try works. In this one live session you'll learn the real game: how to become a <b>Person of Interest</b>, someone people and the algorithm simply cannot ignore.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule wrap" style="max-width:var(--wrap)">
+
+<!-- ============ THE DISPATCHES (3 Ah-Ha moments) ============ -->
+<section class="section" id="dispatches">
+  <div class="wrap">
+    <div class="rail-head reveal">
+      <span class="rail-head__no">002</span>
+      <h2 class="h2" style="font-size:clamp(28px,3.4vw,38px)">What Will Be Revealed</h2>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card__plate"><span class="card__no">01</span></div>
+        <div class="card__bd">
+          <span class="card__kicker">The Dispatch · No. 01</span>
+          <h3 class="card__title">The algorithm is blind</h3>
+          <p class="card__dek">It has no feelings and cannot see your face, your followers, or your gear. It measures one thing — reaction. Learn the three signals it actually rewards, and why a 50-follower account beats a million.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__plate"><span class="card__no">02</span></div>
+        <div class="card__bd">
+          <span class="card__kicker">The Dispatch · No. 02</span>
+          <h3 class="card__title">Nobody buys from a face</h3>
+          <p class="card__dek">Reactions get you seen; they don't get you paid. The money lives in becoming recognizable — a brand people know, trust, and want to be. How to stop being a forgettable coach and become a name.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__plate"><span class="card__no">03</span></div>
+        <div class="card__bd">
+          <span class="card__kicker">The Dispatch · No. 03</span>
+          <h3 class="card__title">You're fishing, not netting</h3>
+          <p class="card__dek">Why "valuable" content keeps you broke, why pure entertainment and paid ads both fail — and the funnel that casts a wide net and pulls your ideal buyers out of millions of strangers.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE CREED (Key Defining Insight) ============ -->
+<section class="section creed">
+  <div class="wrap">
+    <div class="creed__inner reveal">
+      <blockquote>
+        <p>Reactions make you rich — <em>not</em> followers, not the algorithm, not better gear.</p>
+        <cite>The First Principle of the Series</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<hr class="rule wrap" style="max-width:var(--wrap)">
+
+<!-- ============ THE EDITOR ============ -->
+<section class="section" id="editor">
+  <div class="wrap">
+    <div class="editor reveal">
+      <div class="editor__portrait"><span>JN</span></div>
+      <div>
+        <span class="label label--ox">The Editor</span>
+        <h2 class="editor__name">João Nogueira</h2>
+        <div class="editor__body body">
+          <p>Six years ago he was broke in Brazil — delivering pizzas, flipping couches that never sold, once standing under a bridge unable to afford bread. No money, no connections, no jawline the internet was supposed to reward.</p>
+          <p>Today <b>@name.is.joao</b> has <b>1.6 million</b> followers, another 2.8 million on a second platform, and a brand-new account, <b>@it.is.joao</b>, has gone from zero to <b>117,000</b> — now pulling <b>33–40 million views a month</b>. All of it built on a tire, with a phone camera, talking to people instead of to the algorithm.</p>
+          <p>This live session is the entire game, given plainly, in one sitting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS BAND ============ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats__grid">
+      <div class="stat reveal"><div class="stat__fig">1.6M</div><div class="stat__cap">@name.is.joao</div></div>
+      <div class="stat reveal"><div class="stat__fig">0 &rarr; 117K</div><div class="stat__cap">@it.is.joao</div></div>
+      <div class="stat reveal"><div class="stat__fig">33–40M</div><div class="stat__cap">Views Per Month</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVE CAPSULE ============ -->
+<section class="reserve" id="reserve">
+  <div class="reserve__inner reveal">
+    <div class="reserve__mono">
+      <span class="monogram monogram--paper" style="width:56px;height:56px"><span style="font-size:17px">P.O.I</span></span>
+    </div>
+    <h2>Reserve your <em>seat</em></h2>
+    <p class="reserve__deck">One live session. The three dispatches, the system, and the spotlight — for those who intend to be seen. Seats are limited, and the closing is not included on the replay.</p>
+
+    <div class="when">
+      <span class="when__item"><span class="tick"></span><b>Thursday, June 19</b></span>
+      <span class="when__item"><span class="tick"></span><b>7:00 PM ET</b></span>
+      <span class="when__item"><span class="tick"></span>Live <span class="dot">·</span> Free to Attend</span>
+    </div>
+
+    <!-- Countdown to doors -->
+    <div class="count" id="count" aria-hidden="true">
+      <div class="count__cell"><div class="count__n" data-d>00</div><div class="count__l">Days</div></div>
+      <div class="count__cell"><div class="count__n" data-h>00</div><div class="count__l">Hours</div></div>
+      <div class="count__cell"><div class="count__n" data-m>00</div><div class="count__l">Minutes</div></div>
+      <div class="count__cell"><div class="count__n" data-s>00</div><div class="count__l">Seconds</div></div>
+    </div>
+
+    <form class="rform" id="rform" novalidate>
+      <input type="email" id="remail" placeholder="you@studio.com" autocomplete="email" required aria-label="Email address">
+      <button type="submit" class="btn btn--paper">Claim My Seat</button>
+    </form>
+    <p class="reserve__fine" id="rfine">No cost to attend <span class="dot">·</span> Bring a notebook <span class="dot">·</span> Stay to the end for the reveal</p>
+  </div>
+</section>
+
+<!-- ============ COLOPHON ============ -->
+<footer class="colophon">
+  <div class="wrap">
+    <div class="colophon__top">
+      <div class="colophon__brand">
+        <span class="monogram" style="width:44px;height:44px"><span style="font-size:13px">P.O.I</span></span>
+        <span>Person <em style="font-style:italic">of</em> Interest</span>
+      </div>
+      <a href="#reserve" class="btn">Reserve Your Seat</a>
+    </div>
+    <p class="colophon__note">Set in Bodoni &amp; Garamond <span class="dot">·</span> Printed on cream <span class="dot">·</span> EST. MMXXVI <span class="dot">·</span> By João Nogueira</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- scroll reveals ---------- */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+/* ---------- countdown to doors ----------
+   EDIT: set EVENT_AT to the live session datetime (ISO 8601 with timezone).  */
+(function(){
+  var EVENT_AT = '2026-06-19T19:00:00-04:00'; // [EDIT — event date/time]
+  var target = new Date(EVENT_AT).getTime();
+  var box = document.getElementById('count');
+  var d=box.querySelector('[data-d]'),h=box.querySelector('[data-h]'),
+      m=box.querySelector('[data-m]'),s=box.querySelector('[data-s]');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff = target - Date.now();
+    if(isNaN(target)){box.style.display='none';return;}
+    if(diff<=0){box.innerHTML='<div class="count__l" style="font-size:11px">Doors are open — join now</div>';return;}
+    var dd=Math.floor(diff/864e5), hh=Math.floor(diff%864e5/36e5),
+        mm=Math.floor(diff%36e5/6e4), ss=Math.floor(diff%6e4/1e3);
+    d.textContent=pad(dd);h.textContent=pad(hh);m.textContent=pad(mm);s.textContent=pad(ss);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ---------- reservation form ---------- */
+(function(){
+  var form=document.getElementById('rform');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('remail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      document.getElementById('remail').focus();return;
+    }
+    /* EDIT: POST `email` to your registration / ESP endpoint here. */
+    var inner=form.parentNode;
+    form.outerHTML='<p class="reserve__done">&#10003;&nbsp; Your seat is reserved <span class="dot">·</span> Watch your inbox</p>';
+    document.getElementById('rfine').textContent='A confirmation and the live link are on their way.';
+  });
+})();
+</script>
+</body>
+</html>
